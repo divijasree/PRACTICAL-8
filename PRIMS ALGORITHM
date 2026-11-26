@@ -1,0 +1,39 @@
+n = int(input("Enter number of vertices: "))
+cost = []
+
+print("Enter adjacency matrix (0 for no edge):")
+for i in range(n):
+    row = list(map(int, input().split()))
+    cost.append(row)
+
+visited = [False] * n
+visited[0] = True
+edges = 0
+total_cost = 0
+
+print("\nMinimum Spanning Tree:")
+
+while edges < n - 1:
+    minimum = float('inf')
+    u = v = -1
+
+    for i in range(n):
+        if visited[i]:
+            for j in range(n):
+                if not visited[j] and cost[i][j] != 0:
+                    if cost[i][j] < minimum:
+                        minimum = cost[i][j]
+                        u, v = i, j
+
+    if v == -1:
+        print("Graph is not connected!")
+        break
+
+    print(u, "->", v, "Weight:", minimum)
+    visited[v] = True
+    total_cost += minimum
+    edges += 1
+
+if edges == n - 1:
+    print("Minimum cost =", total_cost)
+
